@@ -8,6 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Reginald's Hub — Digital services for businesses">
   <meta property="og:description" content="Advertising, authorized penetration testing, website management, and website development for businesses.">
+  <link rel="icon" type="image/svg+xml" href="assets/reginalds-hub-mark.svg">
   <title>Reginald's Hub — Digital services for businesses</title>
   <style>
     :root {
@@ -116,29 +117,49 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -.04em;
+      gap: 12px;
       white-space: nowrap;
     }
 
     .brand-mark {
-      display: grid;
-      width: 39px;
-      height: 39px;
-      place-items: center;
-      border: 1px solid rgb(199 243 107 / 28%);
-      border-radius: 13px;
-      background: var(--dark);
-      box-shadow: inset 0 0 18px rgb(199 243 107 / 7%);
-      color: var(--green);
+      display: block;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      border-radius: 16px;
+      filter: drop-shadow(0 4px 9px rgb(38 61 31 / 16%));
+      transition: transform .25s ease, filter .25s ease;
     }
 
-    .brand-mark svg {
+    .brand-mark img {
       display: block;
-      width: 24px;
-      height: 24px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand:hover .brand-mark {
+      transform: translateY(-1px) rotate(-3deg);
+      filter: drop-shadow(0 6px 12px rgb(38 61 31 / 24%));
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 3px;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand-tagline {
+      color: #64764d;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
     }
 
     .nav-links {
@@ -874,9 +895,17 @@
     .footer-brand {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       color: var(--white);
-      font-weight: 800;
+    }
+
+    .footer-brand .brand-mark {
+      width: 40px;
+      height: 40px;
+    }
+
+    .footer-brand .brand-tagline {
+      color: var(--green);
     }
 
     .footer-links {
@@ -1159,8 +1188,8 @@
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="Reginald's Hub home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 13V8M13 20H8M27 20h5M20 27v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="currentColor"/><circle cx="20" cy="6.5" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="20" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="33.5" cy="20" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="33.5" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/></svg></span>
-        <span>Reginald's Hub</span>
+        <span class="brand-mark" aria-hidden="true"><img src="assets/reginalds-hub-mark.svg" alt=""></span>
+        <span class="brand-copy"><span class="brand-name">Reginald's Hub</span><span class="brand-tagline">Digital studio</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -1399,7 +1428,7 @@
 
   <footer class="footer">
     <div class="footer-row wrap">
-      <span class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 13V8M13 20H8M27 20h5M20 27v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="currentColor"/><circle cx="20" cy="6.5" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="20" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="33.5" cy="20" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="33.5" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/></svg></span>Reginald's Hub</span>
+      <span class="footer-brand"><span class="brand-mark" aria-hidden="true"><img src="assets/reginalds-hub-mark.svg" alt=""></span><span class="brand-copy"><span class="brand-name">Reginald's Hub</span><span class="brand-tagline">Digital studio</span></span></span>
       <span>Digital support to help your business grow.</span>
       <div class="footer-links"><a href="#services">Services</a><a href="#contact">Get in touch</a></div>
       <nav class="footer-social" aria-label="Follow Reginald's Hub">

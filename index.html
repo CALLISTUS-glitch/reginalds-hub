@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b19">
+  <meta name="description" content="Advertising, authorized penetration testing, website management, and website development for businesses. Get practical digital support built around your goals.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reginald's Hub — Digital services for businesses">
+  <meta property="og:description" content="Advertising, authorized penetration testing, website management, and website development for businesses.">
+  <title>Reginald's Hub — Digital services for businesses</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14211e;
+      --muted: #68736e;
+      --paper: #f7f7f1;
+      --white: #fff;
+      --green: #c7f36b;
+      --green-dark: #a6dc46;
+      --line: #e2e6df;
+      --dark: #101b19;
+      --radius: 22px;
+      --content: 1160px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      margin: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-backdrop {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #101b19 5%, #142522 100%);
+      pointer-events: none;
+    }
+
+    .site-backdrop::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgb(10 21 17 / 48%), rgb(16 25 22 / 32%));
+      content: "";
+    }
+
+    .site-backdrop-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity .8s ease;
+    }
+
+    .site-backdrop-video.is-ready {
+      opacity: .62;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wrap {
+      width: min(var(--content), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgb(20 33 30 / 8%);
+      background: rgb(247 247 241 / 92%);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid rgb(199 243 107 / 28%);
+      border-radius: 13px;
+      background: var(--dark);
+      box-shadow: inset 0 0 18px rgb(199 243 107 / 7%);
+      color: var(--green);
+    }
+
+    .brand-mark svg {
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 31px;
+      color: #46534e;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .nav-links a:not(.button):hover,
+    .footer-links a:hover {
+      color: #527c1e;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--dark);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 7px 18px rgb(10 20 16 / 12%);
+      transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--green-dark);
+      box-shadow: 0 10px 24px rgb(10 20 16 / 17%);
+    }
+
+    .button-dark {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .button-dark:hover {
+      background: #243631;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .hero {
+      overflow: hidden;
+      isolation: isolate;
+      position: relative;
+      padding: 78px 0 86px;
+      background:
+        radial-gradient(ellipse at 83% 40%, rgb(199 243 107 / 13%), transparent 34%),
+        radial-gradient(ellipse at 5% 100%, rgb(59 110 93 / 23%), transparent 42%),
+        linear-gradient(135deg, rgb(16 27 25 / 78%) 5%, rgb(20 37 34 / 78%) 100%);
+      color: var(--white);
+    }
+
+    .hero::before {
+      position: absolute;
+      top: -260px;
+      right: -140px;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgb(255 255 255 / 5%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 45px rgb(255 255 255 / 2%), 0 0 0 95px rgb(255 255 255 / 1%);
+      content: "";
+      pointer-events: none;
+      animation: ring-drift 32s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: 0;
+      top: 45%;
+      left: 56%;
+      width: min(58vw, 760px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(105 173 104 / 24%), rgb(199 243 107 / 8%) 36%, transparent 69%);
+      content: "";
+      filter: blur(28px);
+      opacity: .65;
+      pointer-events: none;
+      animation: aura-drift 19s ease-in-out infinite alternate;
+    }
+
+    @keyframes ring-drift {
+      from { transform: translate3d(0, 0, 0) rotate(0deg); }
+      to { transform: translate3d(-24px, 20px, 0) rotate(10deg); }
+    }
+
+    @keyframes aura-drift {
+      from { transform: translate3d(-3%, -2%, 0) scale(.94); opacity: .45; }
+      to { transform: translate3d(3%, 3%, 0) scale(1.08); opacity: .8; }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .business-strip {
+      border-bottom: 1px solid var(--line);
+      background: rgb(255 255 255 / 88%);
+    }
+
+    .business-strip-inner {
+      display: grid;
+      min-height: 92px;
+      grid-template-columns: 1.1fr repeat(3, 1fr);
+      align-items: center;
+      gap: 20px;
+    }
+
+    .business-strip-label {
+      color: #68736e;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .business-point {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #34423c;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .business-point svg {
+      flex: 0 0 auto;
+      color: #61852f;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 21px;
+      color: #627c51;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow {
+      color: var(--green);
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 23px;
+      font-size: clamp(43px, 6vw, 72px);
+      font-weight: 760;
+      letter-spacing: -.065em;
+      line-height: 1.03;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .hero-copy {
+      max-width: 535px;
+      margin-bottom: 29px;
+      color: #b9c4bf;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #d4ded9;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .text-link:hover {
+      color: var(--green);
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 31px;
+      color: #93a09a;
+      font-size: 12px;
+    }
+
+    .hero-note svg {
+      flex: 0 0 auto;
+      color: var(--green);
+    }
+
+    .visual {
+      position: relative;
+      min-height: 410px;
+      padding: 24px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 26px;
+      background:
+        linear-gradient(145deg, rgb(255 255 255 / 7%), transparent 56%),
+        #172522;
+      box-shadow: 0 35px 90px rgb(0 0 0 / 25%);
+    }
+
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #b8c4be;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border: 1px solid rgb(199 243 107 / 25%);
+      border-radius: 999px;
+      color: var(--green);
+      font-size: 10px;
+    }
+
+    .live-pill::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    .visual-title {
+      margin: 35px 0 17px;
+      color: #dce5e0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .visual-services {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 23px;
+    }
+
+    .visual-service {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 3%);
+    }
+
+    .visual-service-icon {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 10px;
+      background: rgb(199 243 107 / 12%);
+      color: var(--green);
+    }
+
+    .visual-service span {
+      display: block;
+      color: #aab6b0;
+      font-size: 9px;
+    }
+
+    .visual-service strong {
+      display: block;
+      margin-top: 2px;
+      color: #f5f7f4;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .visual-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 17px;
+      padding-top: 13px;
+      border-top: 1px solid rgb(255 255 255 / 10%);
+      color: #aebbb4;
+      font-size: 10px;
+    }
+
+    .visual-footer svg {
+      flex: 0 0 auto;
+      color: var(--green);
+    }
+
+    .section {
+      padding: 96px 0;
+      background: rgb(247 247 241 / 78%);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 39px;
+    }
+
+    h2 {
+      max-width: 600px;
+      margin-bottom: 0;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 740;
+      letter-spacing: -.055em;
+      line-height: 1.1;
+    }
+
+    .section-intro {
+      max-width: 390px;
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .service-card {
+      min-height: 280px;
+      padding: 24px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 4px 14px rgb(20 33 30 / 2%);
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #d2dfc1;
+      box-shadow: 0 16px 35px rgb(20 33 30 / 7%);
+    }
+
+    .service-icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 31px;
+      place-items: center;
+      border-radius: 14px;
+      background: #f0f6e5;
+      color: #557b24;
+    }
+
+    .service-card h3 {
+      margin-bottom: 10px;
+      font-size: 17px;
+      letter-spacing: -.035em;
+    }
+
+    .service-card p {
+      margin-bottom: 17px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .service-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #557b24;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .expectations {
+      padding: 82px 0;
+      border-top: 1px solid var(--line);
+      background: rgb(255 255 255 / 86%);
+    }
+
+    .expectations-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .expectations-heading h2 {
+      max-width: 520px;
+    }
+
+    .expectations-intro {
+      max-width: 390px;
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .expectations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .expectation-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fbfcf8;
+    }
+
+    .expectation-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 27px;
+    }
+
+    .expectation-number {
+      color: #829087;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .expectation-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 12px;
+      background: #eef6e2;
+      color: #557b24;
+    }
+
+    .expectation-card h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+      letter-spacing: -.03em;
+    }
+
+    .expectation-card p {
+      max-width: 320px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .approach {
+      padding: 82px 0;
+      background: rgb(237 240 232 / 84%);
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .approach-copy h2 {
+      margin-bottom: 18px;
+    }
+
+    .approach-copy > p {
+      max-width: 430px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 11px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 43px 1fr;
+      gap: 15px;
+      padding: 17px 18px;
+      border: 1px solid #dce2d7;
+      border-radius: 16px;
+      background: rgb(255 255 255 / 68%);
+    }
+
+    .step-number {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--dark);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .step h3 {
+      margin: 1px 0 3px;
+      font-size: 13px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .security-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-top: 22px;
+      padding: 17px 19px;
+      border: 1px solid #dce2d7;
+      border-radius: 15px;
+      background: #f8f9f5;
+      color: #4d5d54;
+      font-size: 12px;
+    }
+
+    .security-note svg {
+      flex: 0 0 auto;
+      margin-top: 1px;
+      color: #557b24;
+    }
+
+    .security-note strong {
+      color: var(--ink);
+    }
+
+    .contact {
+      padding: 93px 0;
+      background: rgb(16 27 25 / 88%);
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 75px;
+    }
+
+    .contact .eyebrow {
+      color: var(--green);
+    }
+
+    .contact h2 {
+      margin-bottom: 17px;
+    }
+
+    .contact-copy {
+      max-width: 360px;
+      color: #afbbb5;
+      font-size: 14px;
+    }
+
+    .contact-points {
+      display: grid;
+      gap: 12px;
+      margin-top: 27px;
+      color: #d8e0dc;
+      font-size: 12px;
+    }
+
+    .contact-points span {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .contact-points svg {
+      color: var(--green);
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      padding: 25px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 21px;
+      background: rgb(255 255 255 / 4%);
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: #d5ded9;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 45px;
+      padding: 11px 13px;
+      border: 1px solid rgb(255 255 255 / 14%);
+      border-radius: 10px;
+      outline: none;
+      background: #14211e;
+      color: var(--white);
+      font-size: 12px;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #83918a;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgb(199 243 107 / 13%);
+    }
+
+    .field select {
+      color: #dce4df;
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .contact-form .button {
+      justify-self: start;
+    }
+
+    .contact-form .button:disabled {
+      cursor: wait;
+      opacity: .72;
+    }
+
+    .form-note {
+      align-self: center;
+      margin: 0;
+      color: #9eaaa4;
+      font-size: 10px;
+    }
+
+    .form-status {
+      min-height: 18px;
+      margin: -3px 0 0;
+      color: var(--green);
+      font-size: 11px;
+    }
+
+    .footer {
+      padding: 23px 0;
+      background: rgb(11 20 18 / 94%);
+      color: #a7b2ac;
+      font-size: 11px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-social-label {
+      margin-right: 3px;
+      color: #d3ddd7;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .social-link {
+      display: inline-flex;
+      height: 32px;
+      align-items: center;
+      gap: 7px;
+      padding: 0 10px;
+      border: 1px solid rgb(255 255 255 / 15%);
+      border-radius: 999px;
+      color: #d5dfd9;
+      font-size: 10px;
+      font-weight: 700;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .social-link svg {
+      flex: 0 0 auto;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--green);
+      background: rgb(199 243 107 / 10%);
+      color: var(--green);
+    }
+
+    :focus-visible {
+      outline: 3px solid #83bd38;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr .85fr;
+        gap: 30px;
+      }
+
+      .visual {
+        min-height: 380px;
+        padding: 19px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .expectations-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .expectations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .approach-grid {
+        gap: 45px;
+      }
+
+      .contact-grid {
+        gap: 42px;
+      }
+
+      .business-strip-inner {
+        grid-template-columns: 1fr 1fr;
+        padding-block: 18px;
+      }
+
+      .business-strip-label {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: min(var(--content), calc(100% - 36px));
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 18px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-links > a:not(.button) {
+        padding: 12px 4px;
+      }
+
+      .nav-links .button {
+        margin-top: 8px;
+      }
+
+      .hero {
+        padding: 61px 0 65px;
+      }
+
+      .hero::before {
+        top: -360px;
+        right: -380px;
+      }
+
+      .hero::after {
+        top: 40%;
+        left: 46%;
+        width: 520px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      h1 {
+        font-size: clamp(43px, 12vw, 63px);
+      }
+
+      .hero-copy {
+        font-size: 14px;
+      }
+
+      .visual {
+        width: calc(100% - 10px);
+        min-height: 365px;
+        margin-right: 10px;
+      }
+
+      .section {
+        padding: 71px 0;
+      }
+
+      .expectations {
+        padding: 67px 0;
+      }
+
+      .expectations-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .business-strip-inner {
+        gap: 15px 10px;
+      }
+
+      .business-point {
+        align-items: flex-start;
+        font-size: 11px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 27px;
+      }
+
+      .service-grid {
+        gap: 10px;
+      }
+
+      .service-card {
+        min-height: 265px;
+        padding: 19px 16px;
+      }
+
+      .service-icon {
+        margin-bottom: 23px;
+      }
+
+      .approach {
+        padding: 67px 0;
+      }
+
+      .approach-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 33px;
+      }
+
+      .contact {
+        padding: 70px 0;
+      }
+
+      .contact-form {
+        padding: 18px;
+      }
+
+      .footer-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .footer-social {
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .social-link {
+        padding-inline: 8px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: 0;
+      }
+
+      .service-icon {
+        margin-bottom: 18px;
+      }
+
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .field-full {
+        grid-column: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .hero::before,
+      .hero::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Reginald's Hub home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 13V8M13 20H8M27 20h5M20 27v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="currentColor"/><circle cx="20" cy="6.5" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="20" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="33.5" cy="20" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="33.5" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/></svg></span>
+        <span>Reginald's Hub</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#services">Services</a>
+        <a href="#approach">How I work</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="site-backdrop" aria-hidden="true">
+    <video class="site-backdrop-video" muted playsinline preload="none"></video>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid wrap">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Digital services for businesses</p>
+          <h1>Make your business easier to <span>find and trust.</span></h1>
+          <p class="hero-copy">From advertising and website development to ongoing management and authorized penetration testing, get practical digital support focused on your business goals.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Discuss your business needs <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-note">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Direct collaboration · Clear scope · Support that fits
+          </p>
+        </div>
+        <div class="visual">
+          <div class="visual-top">
+            <span>YOUR DIGITAL TOOLKIT</span>
+            <span class="live-pill">Built around you</span>
+          </div>
+          <p class="visual-title">The right help for your next step</p>
+          <div class="visual-services">
+            <div class="visual-service">
+              <span class="visual-service-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H4zM8 20h8M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><span>01 / BUILD</span><strong>Website development</strong></div>
+            </div>
+            <div class="visual-service">
+              <span class="visual-service-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><span>02 / REACH</span><strong>Advertising</strong></div>
+            </div>
+            <div class="visual-service">
+              <span class="visual-service-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><span>03 / PROTECT</span><strong>Penetration testing</strong></div>
+            </div>
+            <div class="visual-service">
+              <span class="visual-service-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM4 9h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><span>04 / SUPPORT</span><strong>Website management</strong></div>
+            </div>
+          </div>
+          <div class="visual-footer">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            One clear next step, at a time.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="business-strip" aria-label="Benefits for your business">
+      <div class="business-strip-inner wrap">
+        <span class="business-strip-label">A practical partner for your business</span>
+        <span class="business-point"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>One point of contact</span>
+        <span class="business-point"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Work scoped to your goals</span>
+        <span class="business-point"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Clear next steps</span>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Support for your business</p>
+            <h2>Four services. One goal: help your business move forward.</h2>
+          </div>
+          <p class="section-intro">Choose the support you need now, or combine services around a bigger business goal.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H4zM8 20h8M12 16v4M7.5 9.5h4M7.5 12.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Website development</h3>
+            <p>Mobile-friendly websites with clear messaging, useful structure, and obvious next steps for your customers.</p>
+            <a class="service-more" href="#contact" data-service="Website development">Discuss your website <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6M16 7h3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Digital advertising</h3>
+            <p>Practical campaign planning and creative support to connect with the right audience and learn what works.</p>
+            <a class="service-more" href="#contact" data-service="Advertising">Promote your business <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Penetration testing</h3>
+            <p>Authorized assessments of agreed web assets, with clear findings and sensible priorities for improvement.</p>
+            <a class="service-more" href="#contact" data-service="Authorized penetration testing">Discuss an authorized test <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM4 9h16M8 3v4M16 3v4M8 13h3M8 16h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Website management</h3>
+            <p>Content updates, routine maintenance, and hands-on help to keep your site useful as your business changes.</p>
+            <a class="service-more" href="#contact" data-service="Website management">Get ongoing support <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="expectations" aria-labelledby="expectations-title">
+      <div class="wrap">
+        <div class="expectations-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A professional, straightforward experience</p>
+            <h2 id="expectations-title">What your business can expect.</h2>
+          </div>
+          <p class="expectations-intro">Clear commitments for every project—whether you need one focused service or ongoing digital support.</p>
+        </div>
+        <div class="expectations-grid">
+          <article class="expectation-card">
+            <div class="expectation-card-top">
+              <span class="expectation-number">01 / CLARITY</span>
+              <span class="expectation-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 4h10a2 2 0 0 1 2 2v14H5V6a2 2 0 0 1 2-2ZM9 4V2h6v2M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h3>A clear scope</h3>
+            <p>Agree on priorities, deliverables, timing, and next steps before work begins.</p>
+          </article>
+          <article class="expectation-card">
+            <div class="expectation-card-top">
+              <span class="expectation-number">02 / COMMUNICATION</span>
+              <span class="expectation-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v12H9l-5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </div>
+            <h3>Direct communication</h3>
+            <p>Get plain-language updates, practical recommendations, and a direct point of contact.</p>
+          </article>
+          <article class="expectation-card">
+            <div class="expectation-card-top">
+              <span class="expectation-number">03 / RESPONSIBILITY</span>
+              <span class="expectation-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <h3>Responsible security</h3>
+            <p>Penetration testing only with written authorization and an agreed scope.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="approach-grid wrap">
+        <div class="approach-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> How I work</p>
+          <h2>Business-first support, from first conversation to next steps.</h2>
+          <p>Every business is different. We’ll start with your priorities, agree on the scope together, and keep communication clear throughout the work.</p>
+          <a class="button button-dark" href="#contact">Start with a conversation <span aria-hidden="true">↗</span></a>
+        </div>
+        <div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">01</span>
+              <div><h3>Share what you’re working on</h3><p>Tell me about your business, what’s challenging you, and where you want to go.</p></div>
+            </article>
+            <article class="step">
+              <span class="step-number">02</span>
+              <div><h3>Get a clear recommendation</h3><p>We’ll discuss a practical approach, scope, timing, and next steps before work begins.</p></div>
+            </article>
+            <article class="step">
+              <span class="step-number">03</span>
+              <div><h3>Build, improve, and keep growing</h3><p>Work together with regular updates and support that fits the project.</p></div>
+            </article>
+          </div>
+          <aside class="security-note" id="security">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><strong>Security work is always authorized.</strong> Any assessment is agreed in writing, limited to the approved systems and scope, and focused on helping protect your business.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-grid wrap">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Let's make a plan</p>
+          <h2>What does your business need next?</h2>
+          <p class="contact-copy">Tell me what you want to improve—your advertising, website, ongoing support, or security. I’ll follow up to discuss a practical next step.</p>
+          <div class="contact-points">
+            <span><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> No pressure — just a first conversation</span>
+            <span><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> A clear scope before any work begins</span>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/Reginald.websites@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New business inquiry — Reginald's Hub">
+          <input type="hidden" name="_cc" value="callistusblinks@gmail.com">
+          <input type="hidden" name="_replyto">
+          <input type="hidden" name="_template" value="table">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" placeholder="Jane Smith" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required>
+          </div>
+          <div class="field field-full">
+            <label for="service">What can I help with?</label>
+            <select id="service" name="service" required>
+              <option value="" selected disabled>Choose a service</option>
+              <option>Website development</option>
+              <option>Advertising</option>
+              <option>Authorized penetration testing</option>
+              <option>Website management</option>
+              <option>I'm not sure yet</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="message">A little about your project</label>
+            <textarea id="message" name="message" placeholder="What are you hoping to improve or build?" required></textarea>
+          </div>
+          <button class="button" type="submit"><span class="submit-label">Send inquiry</span> <span aria-hidden="true">↗</span></button>
+          <p class="form-note field-full">Your inquiry is processed by FormSubmit and emailed to both inboxes. Please don’t include passwords or other sensitive information.</p>
+          <p class="form-status field-full" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row wrap">
+      <span class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 13V8M13 20H8M27 20h5M20 27v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="currentColor"/><circle cx="20" cy="6.5" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="20" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="33.5" cy="20" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="33.5" r="3" fill="#101b19" stroke="currentColor" stroke-width="2"/></svg></span>Reginald's Hub</span>
+      <span>Digital support to help your business grow.</span>
+      <div class="footer-links"><a href="#services">Services</a><a href="#contact">Get in touch</a></div>
+      <nav class="footer-social" aria-label="Follow Reginald's Hub">
+        <span class="footer-social-label">Follow</span>
+        <a class="social-link" href="https://x.com/YOUR_HANDLE" target="_blank" rel="noopener noreferrer" aria-label="Follow Reginald's Hub on X" title="Replace YOUR_HANDLE with your X username">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2h3.2l-7 8 8.2 12h-6.4l-5-7.4L5.4 22H2.2l7.5-8.6L2 2h6.5l4.5 6.8L18.9 2Zm-1.1 17.9h1.8L7.6 4H5.7l12.1 15.9Z"/></svg>
+          <span>X</span>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/YOUR_HANDLE/" target="_blank" rel="noopener noreferrer" aria-label="Follow Reginald's Hub on Instagram" title="Replace YOUR_HANDLE with your Instagram username">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6.5" r="1" fill="currentColor"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a class="social-link" href="https://www.facebook.com/YOUR_PAGE" target="_blank" rel="noopener noreferrer" aria-label="Follow Reginald's Hub on Facebook" title="Replace YOUR_PAGE with your Facebook page name">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H8V13h2.5v8h3Z"/></svg>
+          <span>Facebook</span>
+        </a>
+      </nav>
+      <span>© <span id="year"></span> Reginald's Hub</span>
+    </div>
+  </footer>
+
+  <script>
+    const BUSINESS_EMAIL = "Reginald.websites@gmail.com";
+    const RECOVERY_EMAIL = "callistusblinks@gmail.com";
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        navLinks.classList.remove("is-open");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        navLinks.classList.remove("is-open");
+        menuToggle.focus();
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    const backgroundVideo = document.querySelector(".site-backdrop-video");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const backgroundVideos = [
+      "assets/live-background.mp4",
+      "assets/7308093-hd_1920_1080_24fps.mp4",
+      "assets/istockphoto-1463474771-640_adpp_is.mp4"
+    ];
+    let backgroundVideoIndex = 0;
+
+    const playBackgroundVideo = () => {
+      backgroundVideo.src = backgroundVideos[backgroundVideoIndex];
+      backgroundVideo.play().catch((error) => {
+        console.error("Background video playback failed.", error);
+      });
+    };
+
+    backgroundVideo.addEventListener("canplay", () => {
+      if (!prefersReducedMotion.matches) {
+        backgroundVideo.classList.add("is-ready");
+      }
+    });
+
+    backgroundVideo.addEventListener("ended", () => {
+      backgroundVideoIndex = (backgroundVideoIndex + 1) % backgroundVideos.length;
+      playBackgroundVideo();
+    });
+
+    backgroundVideo.addEventListener("error", () => {
+      backgroundVideo.classList.remove("is-ready");
+      console.error("Background video could not be loaded.", backgroundVideo.currentSrc);
+    });
+
+    if (!prefersReducedMotion.matches) {
+      playBackgroundVideo();
+    }
+
+    prefersReducedMotion.addEventListener("change", (event) => {
+      if (event.matches) {
+        backgroundVideo.pause();
+        backgroundVideo.classList.remove("is-ready");
+      } else {
+        playBackgroundVideo();
+      }
+    });
+
+    document.querySelectorAll("[data-service]").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.querySelector("#service").value = link.dataset.service;
+      });
+    });
+
+    const contactForm = document.querySelector("#contact-form");
+    const formStatus = document.querySelector("#form-status");
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const submitLabel = contactForm.querySelector(".submit-label");
+    const formNote = contactForm.querySelector(".form-note");
+    const emailInput = contactForm.querySelector('[name="email"]');
+    const replyToInput = contactForm.querySelector('[name="_replyto"]');
+    const formEndpoint = `https://formsubmit.co/ajax/${BUSINESS_EMAIL}`;
+
+    contactForm.querySelector('[name="_cc"]').value = RECOVERY_EMAIL;
+    emailInput.addEventListener("input", () => {
+      replyToInput.value = emailInput.value;
+    });
+
+    contactForm.addEventListener("submit", async (event) => {
+      if (window.location.protocol === "file:") {
+        formNote.textContent = "This page is opened from disk. Submitting will open FormSubmit's confirmation page. Please don’t include passwords or other sensitive information.";
+        return;
+      }
+
+      event.preventDefault();
+      const formData = new FormData(contactForm);
+      const submission = Object.fromEntries(formData.entries());
+
+      submitButton.disabled = true;
+      submitLabel.textContent = "Sending...";
+      formStatus.textContent = "Sending your inquiry...";
+
+      try {
+        const response = await fetch(formEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(submission)
+        });
+        const result = await response.json();
+        const succeeded = result.success === true || result.success === "true";
+
+        if (!response.ok || !succeeded) {
+          const reason = typeof result.message === "string" ? result.message : "The form service rejected the submission.";
+          throw new Error(reason);
+        }
+
+        contactForm.reset();
+        formStatus.textContent = "Your inquiry was submitted. If this is your first submission, check the business inbox and confirm FormSubmit to activate delivery.";
+      } catch (error) {
+        console.error("Contact form submission failed.", error);
+        formStatus.textContent = "We couldn't send your inquiry. Please try again, or contact us by email.";
+      } finally {
+        submitButton.disabled = false;
+        submitLabel.textContent = "Send inquiry";
+      }
+    });
+  </script>
+</body>
+</html>
